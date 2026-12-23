@@ -24,32 +24,52 @@ nav{display:flex;flex-shrink:0;background:#0e1e2b;border-top:1px solid var(--lin
 .shortcut-card ol{margin:4px 0 8px;padding-left:22px;color:var(--muted);font-size:12px;line-height:1.55}
 .shortcut-card li+li{margin-top:5px}.short-status{font-size:11px;color:var(--amber);min-height:15px;overflow-wrap:anywhere}
 .short-status.ok{color:var(--green)}.shortcut-card .subtitle{color:var(--muted);font-size:11px}.shortcut-card details{border-top:1px solid var(--line);padding-top:11px}
+.update-module{padding:0 14px}
+.update-module>summary{min-height:56px;padding:10px 22px 10px 0;position:relative;display:flex;flex-direction:column;justify-content:center;gap:4px;cursor:pointer;list-style:none}
+.update-module>summary::-webkit-details-marker{display:none}
+.update-module>summary::after{content:"";position:absolute;right:4px;top:50%;width:8px;height:8px;border-right:2px solid var(--ice);border-bottom:2px solid var(--ice);transform:translateY(-70%) rotate(45deg)}
+.update-module[open]>summary::after{transform:translateY(-25%) rotate(225deg)}
+.update-summary-title{font-size:15px;font-weight:750;color:var(--ink)}
+.update-summary-hint{font-size:11px;color:var(--muted)}
+.update-module>summary:focus-visible{outline:2px solid var(--ice);outline-offset:3px;border-radius:5px}
+.update-module>.update-content{border-top:1px solid var(--line);padding:13px 0 14px}
+.update-module details>.update-content{padding-top:10px}
+.update-module:not([open])>.update-content{display:none}
+
+/* Resort-first Overview and clearly separated official vs individual lift counts. */
+.overview-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:2px}
+.overview-toolbar .update-data{width:auto;flex:0 0 auto;min-height:46px;padding:9px 14px;background:#a3dfff;color:#0b2232;border-color:#b8e9ff;gap:7px;font-size:14px;font-weight:800}
+.update-data span{font-size:21px;line-height:1}
+.overview-toolbar p{text-align:right;max-width:54%;font-size:11px;line-height:1.35}
+.overview-ops{padding:13px}
+.overview-ops .op{padding:12px 10px;border:1px solid #365369}
+.overview-ops .op strong{font-size:34px;color:var(--green);white-space:nowrap}
+.overview-ops .op strong span{font-size:16px}
+.ops-source{margin:9px 0 0;line-height:1.45}
+.ops-detail{border-top:1px solid var(--line);padding-top:10px;margin-top:10px;display:grid;gap:6px}
+.ops-detail .detail-title{font-size:12px;font-weight:700;color:var(--ink)}
+.ops-detail .detail-chips{display:flex;gap:5px;flex-wrap:wrap}
+.ops-detail .state{display:inline-block;font-size:11px;padding:5px 7px;border-radius:7px;font-weight:650;white-space:nowrap}
+.ops-detail .state.scheduled{color:var(--ice);background:#203b52}
+.ops-detail .state.unknown{color:var(--muted);background:#293e4c}
+.ops-detail .discrepancy{font-size:11px;color:var(--amber);line-height:1.45}
+.overview-trails{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+.overview-trails summary{min-height:32px;display:list-item;color:var(--ice);font-size:13px;font-weight:700;cursor:pointer}
+.overview-trails .trail-module{margin-top:5px}
+@media(max-width:350px){.overview-toolbar .update-data{padding:8px 10px}.overview-ops .op strong{font-size:29px}.overview-ops .op strong span{font-size:13px}}
+
 </style>
 </head>
 <body><div id="app">
 <header><div class="brand"><div class="brand-mark" aria-hidden="true">🏔</div><div><div class="eyebrow">UTAH · MOUNTAIN CONDITIONS</div><h1>Park City Mountain</h1></div></div><button class="refresh" id="refresh" aria-label="Refresh weather and station data" title="Refresh weather and station data"><span>↻</span></button></header>
-<div class="status" role="status"><i class="dot" id="dot"></i><span id="statusText">Saved weather snapshot · Dec 21, 11:00 AM MST</span><span id="clock">—</span></div>
+<div class="status" role="status"><i class="dot" id="dot"></i><span id="statusText">Saved terrain snapshot · Dec 21, 10:49 AM MST</span><span id="clock">—</span></div>
 <main id="main"><noscript><div class="warning" style="margin-bottom:12px">JavaScript is unavailable in this viewer. The preloaded numbers are a dated snapshot. Open the HTML on GitHub Pages or in a full browser for live forecasts, charts, webcam controls and interactive filters.</div></noscript>
 <section class="panel" id="overview">
-<div id="overviewAlerts" class="warning" hidden></div>
-<div class="summary-strip" aria-label="Reported resort snow">
-<div class="summary-tile"><small>Reported 24h snow</small><strong id="topSnow">0.0 <span>in</span></strong><small>Resort report</small></div>
-<div class="summary-tile"><small>Reported base</small><strong id="topBase">29 <span>in</span></strong><small>Resort report</small></div>
-<div class="summary-tile"><small>Season snowfall</small><strong id="topSeason">86 <span>in</span></strong><small>Resort report</small></div>
-</div><p class="note" id="topSnowStamp">Ski Utah morning report · Dec 21, 2026 · Snapshot.</p>
-<div class="card shortcut-card">
-<div class="row"><div class="shortcut-text"><h3>Resort reference updates</h3><p class="note" id="homeRefSummary">Checking saved report timestamps…</p></div><button class="action" style="width:auto;min-width:94px" data-go="terrain">Update data</button></div>
-</div>
-<div class="hero card">
-<div class="seg" aria-label="Weather elevation"><button data-site="base">Mountain</button><button data-site="canyons">Canyons</button><button data-site="mid" class="active">Mid-mtn</button><button data-site="summit">Summit</button></div>
-<div class="row"><div class="tag" id="elevLabel">9,250 FT · MID-MOUNTAIN</div><small>Model conditions</small></div>
-<div class="hero-top"><div><div class="temp" id="temp">15°</div><div class="weather-desc" id="weatherDesc">Snow · saved model snapshot</div></div><div class="weather-icon" id="weatherIcon" aria-hidden="true">❄</div></div>
-<div class="hero-line"><div><small>FEELS LIKE</small><strong id="feels">3°</strong></div><div><small>HIGH / LOW</small><strong id="hiLow">29° / -2°</strong></div><div><small>WIND</small><strong id="wind">—</strong></div></div>
-</div>
+<div class="overview-toolbar"><button class="action update-data" data-go="terrain" id="overviewUpdate" type="button"><span aria-hidden="true">↻</span> Update data</button><p class="note" id="homeRefSummary">Checking saved report timestamps…</p></div>
 <div class="section-head"><h2>Resort operations</h2><button class="action secondary" style="width:auto;min-height:32px;padding:5px 10px" data-go="terrain">Details</button></div>
-<div class="card">
+<div class="card overview-ops">
 <div class="opgrid"><div class="op"><h3>Trails open</h3><strong id="homeRuns">125<span> / 349</span></strong><div class="bar"><i id="homeRunsBar" style="width:35.8%"></i></div><p id="homeRunsPct">36% open in report</p></div><div class="op"><h3>Lifts open</h3><strong id="homeLifts">29<span> / 44</span></strong><div class="bar"><i id="homeLiftsBar" style="width:65.9%"></i></div><p id="homeLiftsPct">66% open in report</p></div></div>
-<p class="note" id="homeOpsNote" style="margin-top:10px">Official terrain snapshot · Dec 21, 10:49 AM MST · Not live.</p><div class="trail-module" id="homeTrailModule" data-trail-module>
+<p class="note ops-source" id="homeOpsNote">Saved resort report · Not live.</p><div class="ops-detail" id="homeOpsDetail"></div><details class="overview-trails"><summary>Browse open trail names</summary><div class="trail-module" id="homeTrailModule" data-trail-module>
 <div class="section-head"><h3>Open trail names</h3><span class="tag" data-trail-count>—</span></div>
 <p class="note" data-trail-time>Last published resort trail report</p>
 <div class="trail-distribution" data-trail-distribution aria-label="Open trail distribution by difficulty"></div><div class="trail-tools" data-trail-filters role="group" aria-label="Filter open trails by difficulty"></div>
@@ -57,7 +77,21 @@ nav{display:flex;flex-shrink:0;background:#0e1e2b;border-top:1px solid var(--lin
 <ul class="trail-list" data-trail-list aria-label="Open trails and difficulty" tabindex="0"></ul>
 <p class="trail-area">Scroll the list for all matching trails. Groomed labels are from the same report.</p>
 </div>
-<a class="action secondary" style="margin-top:11px" href="https://www.parkcitymountain.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx" target="_blank" rel="noopener">Official live lift &amp; trail status ↗</a>
+</details><a class="action secondary" style="margin-top:10px" href="https://www.parkcitymountain.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx" target="_blank" rel="noopener">Official live lift &amp; trail status ↗</a>
+</div>
+<div class="summary-strip" aria-label="Reported resort snow">
+<div class="summary-tile"><small>Reported 24h snow</small><strong id="topSnow">0.0 <span>in</span></strong><small>Resort report</small></div>
+<div class="summary-tile"><small>Reported base</small><strong id="topBase">29 <span>in</span></strong><small>Resort report</small></div>
+<div class="summary-tile"><small>Season snowfall</small><strong id="topSeason">86 <span>in</span></strong><small>Resort report</small></div>
+</div><p class="note" id="topSnowStamp">Ski Utah morning report · Dec 21, 2026 · Snapshot.</p>
+<div class="section-head"><h2>Mountain weather</h2><span class="sub">Model estimates</span></div>
+<div id="overviewAlerts" class="warning" hidden></div>
+<p class="note" id="overviewWeatherStamp">Saved weather snapshot · Dec 21, 11:00 AM MST</p>
+<div class="hero card">
+<div class="seg" aria-label="Weather elevation"><button data-site="base">Mountain</button><button data-site="canyons">Canyons</button><button data-site="mid" class="active">Mid-mtn</button><button data-site="summit">Summit</button></div>
+<div class="row"><div class="tag" id="elevLabel">9,250 FT · MID-MOUNTAIN</div><small>Model conditions</small></div>
+<div class="hero-top"><div><div class="temp" id="temp">15°</div><div class="weather-desc" id="weatherDesc">Snow · saved model snapshot</div></div><div class="weather-icon" id="weatherIcon" aria-hidden="true">❄</div></div>
+<div class="hero-line"><div><small>FEELS LIKE</small><strong id="feels">3°</strong></div><div><small>HIGH / LOW</small><strong id="hiLow">29° / -2°</strong></div><div><small>WIND</small><strong id="wind">—</strong></div></div>
 </div>
 <div class="section-head"><h2>On the mountain</h2><span class="sub">Forecast estimates</span></div>
 <div class="metrics">
@@ -94,9 +128,11 @@ nav{display:flex;flex-shrink:0;background:#0e1e2b;border-top:1px solid var(--lin
 </section>
 <section class="panel" id="terrain" hidden>
 <div class="section-head"><h2>Terrain &amp; lifts</h2><span class="tag" id="opsTag">REPORT SNAPSHOT</span></div>
-<div class="card shortcut-card stack" id="shortcutModule">
+<details class="card shortcut-card update-module" id="shortcutModule">
+ <summary><span class="update-summary-title">Update resort data</span><span class="update-summary-hint">Import reports &amp; setup</span></summary>
+ <div class="stack update-content">
  <div class="section-head"><h3>Official reference pages</h3><span class="tag">IPHONE SHORTCUT</span></div>
- <p class="note">Open either page in Safari to view the official report. Run your Park City Shortcut from the Safari Share menu, then return here and import its copied report.</p>
+ <p class="note">Open each report in Safari. Run your Park City Shortcut from the Share menu, then return here and import. Repeat for the other report to update both.</p>
  <div class="ref-buttons">
    <a class="action" href="https://www.parkcitymountain.com/the-mountain/mountain-conditions/terrain-and-lift-status" target="_blank" rel="noopener">Terrain &amp; lifts</a>
    <a class="action" href="https://www.parkcitymountain.com/the-mountain/mountain-conditions/weather-report.aspx" target="_blank" rel="noopener">Snow report</a>
@@ -118,13 +154,15 @@ nav{display:flex;flex-shrink:0;background:#0e1e2b;border-top:1px solid var(--lin
  <button type="button" class="action secondary" id="shortcutCopy">Copy Shortcut JavaScript</button>
  <p class="note" id="shortcutSetupMsg" role="status"></p>
  <textarea readonly id="shortcutCode" class="shortcut-code" aria-label="Safari Shortcut JavaScript" rows="6" spellcheck="false"></textarea>
- <p class="note" style="margin-top:8px">The script reads public report fields from the currently viewed resort page and attempts the other report on the same website. If the second fails, run the shortcut on that page separately. Nothing is uploaded. No cloud account or background browser required.</p>
+ <p class="note" style="margin-top:8px">The fast script reads only the currently viewed official report; run it separately for terrain and snow. No additional requests, cloud account or upload required.</p>
  </details>
-</div>
+ <details><summary>Optional: import saved resort HTML</summary><div class="stack update-content"><p class="note">If the Shortcut is unavailable, save the official terrain or snow webpage as an HTML file and select it here. Only recognized report data is read; the file is not executed.</p><input type="file" id="importReport" class="file-control" accept=".html,.htm,text/html" aria-label="Import saved official terrain or snow report HTML"><p class="note" id="importMsg" role="status"></p></div></details>
+ </div>
+</details>
 <div class="card stack">
 <div class="opgrid"><div class="op"><h3>Trails open</h3><strong id="terrainRuns">—</strong><div class="bar"><i id="terrainRunsBar" style="width:0"></i></div><p id="terrainRunsPct">—</p></div><div class="op"><h3>Lifts open</h3><strong id="terrainLifts">—</strong><div class="bar"><i id="terrainLiftsBar" style="width:0"></i></div><p id="terrainLiftsPct">—</p></div></div>
-<p class="note" id="terrainSnowSource">Snow measurements: saved resort report.</p><div class="metrics"><div class="metric"><div class="label">Reported base</div><strong id="reportedBase">—</strong></div><div class="metric"><div class="label">Reported 24h snow</div><strong id="reportedSnow">—</strong></div><div class="metric"><div class="label">Season snowfall</div><strong id="reportedSeason">—</strong></div><div class="metric"><div class="label">Snow last 7 days</div><strong id="reported7">—</strong></div></div>
-<p class="note" id="terrainOpsNote">No current counts available.</p><div class="trail-module" id="terrainTrailModule" data-trail-module>
+<p class="note ops-source" id="terrainOpsNote">No current counts available.</p><div class="ops-detail" id="terrainOpsDetail"></div><p class="note" id="terrainSnowSource">Snow measurements: saved resort report.</p><div class="metrics"><div class="metric"><div class="label">Reported base</div><strong id="reportedBase">—</strong></div><div class="metric"><div class="label">Reported 24h snow</div><strong id="reportedSnow">—</strong></div><div class="metric"><div class="label">Season snowfall</div><strong id="reportedSeason">—</strong></div><div class="metric"><div class="label">Snow last 7 days</div><strong id="reported7">—</strong></div></div>
+<div class="trail-module" id="terrainTrailModule" data-trail-module>
 <div class="section-head"><h3>Open trail names</h3><span class="tag" data-trail-count>—</span></div>
 <p class="note" data-trail-time>Last published resort trail report</p>
 <div class="trail-distribution" data-trail-distribution aria-label="Open trail distribution by difficulty"></div><div class="trail-tools" data-trail-filters role="group" aria-label="Filter open trails by difficulty"></div>
@@ -133,7 +171,7 @@ nav{display:flex;flex-shrink:0;background:#0e1e2b;border-top:1px solid var(--lin
 <p class="trail-area">Scroll the list for all matching trails. Groomed labels are from the same report.</p>
 </div>
 <div class="trail-module"><div class="section-head"><h3>Individual lifts</h3><span class="tag" id="liftCount">—</span></div><p class="note" id="liftStamp"></p><div class="lift-controls"><select id="liftFilter" aria-label="Filter lifts by status"><option value="all">All statuses</option><option value="Open">Open</option><option value="OnHold">On hold</option><option value="Closed">Closed</option><option value="Scheduled">Scheduled</option></select><select id="liftArea" aria-label="Select mountain area"><option value="all">All areas</option><option value="mountain">Mountain Village</option><option value="canyons">Canyons Village</option></select><select id="liftSort" aria-label="Sort lift list"><option value="name">Name A–Z</option><option value="wait">Shortest wait</option></select></div><input id="liftSearch" class="trail-search" type="search" placeholder="Find lift or mountain area…" aria-label="Search lifts"><div class="lift-row" style="font-size:10px;color:var(--muted)"><span>LIFT / AREA</span><span>STATUS</span><span class="wait">WAIT</span></div><div class="trail-list" id="liftList" aria-label="Individual lift status and wait times"></div><p class="note">Wait times and statuses are from the same dated resort report, not predicted or live.</p></div>
-<div class="card stack"><h3>Optional: import saved resort HTML</h3><p class="note">If the Shortcut is unavailable, save the official terrain or snow webpage as an HTML file and select it here. Only recognized report data is read; the file is not executed.</p><input type="file" id="importReport" class="file-control" accept=".html,.htm,text/html" aria-label="Import saved official terrain or snow report HTML"><p class="note" id="importMsg" role="status"></p></div>
+
 <a class="action" href="https://www.parkcitymountain.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx" target="_blank" rel="noopener">Official live lift, trail &amp; grooming status ↗</a>
 <a class="action secondary" href="https://www.parkcitymountain.com/explore-the-resort/about-the-resort/hours-of-operation" target="_blank" rel="noopener">Operating hours ↗</a>
 </div>
@@ -154,10 +192,11 @@ nav{display:flex;flex-shrink:0;background:#0e1e2b;border-top:1px solid var(--lin
 </div>
 <script type="text/plain" id="shortcutSource">
 // Apple Shortcuts: Run JavaScript on Webpage (Safari webpages only).
-// Next action: Copy to Clipboard. Return to the Park City dashboard and import.
-(async function () {
-  const kind = location.pathname.toLowerCase();
-  const origin = location.origin;
+// Fast single-page edition. No network requests or timers.
+// Run separately on each official reference page; copy JavaScript Result and import.
+(function () {
+  try {
+  const kind = location.pathname.toLowerCase().replace(/\/$/, "");
   const terrainPath = "/the-mountain/mountain-conditions/terrain-and-lift-status";
   const snowPath = "/the-mountain/mountain-conditions/weather-report.aspx";
   const validHost = location.protocol === "https:" &&
@@ -221,23 +260,11 @@ nav{display:flex;flex-shrink:0;background:#0e1e2b;border-top:1px solid var(--lin
     completion(JSON.stringify(result)); return;
   }
   try { take(primary,document); } catch(e) { result.warnings.push(primary+": "+String(e.message||e).slice(0,220)); }
-  // Best-effort companion report from the SAME official website. No external proxy,
-  // cookie/account access, or other domains. If slow or inaccessible, import the
-  // current page and run this shortcut again on the other reference page.
-  const other=primary==="terrain"?"snow":"terrain";
-  const companion=other==="terrain"?terrainPath:snowPath;
-  let timer;
-  try {
-    const controller=new AbortController();
-    timer=setTimeout(()=>controller.abort(),3500);
-    const r=await fetch(origin+companion,{signal:controller.signal,credentials:"omit",cache:"no-store",redirect:"error"});
-    if (!r.ok) throw Error("HTTP "+r.status);
-    const doc=new DOMParser().parseFromString(await r.text(),"text/html");
-    take(other,doc);
-  } catch(e) { result.warnings.push(other+": companion page unavailable; open it and run the Shortcut separately."); }
-  finally { if(timer)clearTimeout(timer); }
   completion(JSON.stringify(result));
-})().catch(e=>completion(JSON.stringify({schema:"pc-resort-shortcut-v1",source:"https://www.parkcitymountain.com",capturedAt:new Date().toISOString(),terrain:null,snow:null,warnings:[String(e.message||e).slice(0,220)]})));
+  } catch (e) {
+    completion(JSON.stringify({schema:"pc-resort-shortcut-v1",source:"https://www.parkcitymountain.com",capturedAt:new Date().toISOString(),terrain:null,snow:null,warnings:[String(e.message||e).slice(0,220)]}));
+  }
+})();
 </script>
 <script>
 'use strict';
@@ -304,7 +331,17 @@ function wmo(c){if(!finite(c))return ['—','Unknown'];if(c===0)return ['☀','C
 function direction(d){return finite(d)?['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'][Math.round(d/22.5)%16]:'—'}
 function sum(a){return a.length&&a.every(finite)?a.reduce((x,y)=>x+y,0):null}
 function dayName(s,i){if(i===0)return 'Today';return new Intl.DateTimeFormat('en-US',{weekday:'short',timeZone:'UTC'}).format(new Date(s+'T12:00:00Z'))}
-function status(text,kind){$('dot').className='dot '+(kind||'');put('statusText',text)}
+let weatherStatusText='Saved weather snapshot · Dec 21, 11:00 AM MST',weatherStatusKind='';
+function renderHeaderStatus(){
+ if(currentPanel==='overview'){
+   const old=age(ops.at)>60||age(ops.at)<-10;
+   $('dot').className='dot '+(old?'warn':'');
+   put('statusText','Terrain snapshot · '+localTime(ops.at));
+ }else{
+   $('dot').className='dot '+weatherStatusKind;put('statusText',weatherStatusText);
+ }
+}
+function status(text,kind){weatherStatusText=text;weatherStatusKind=kind||'';put('overviewWeatherStamp',text);renderHeaderStatus()}
 function updateSite(){document.querySelectorAll('[data-site]').forEach(b=>{b.classList.toggle('active',b.dataset.site===site);b.setAttribute('aria-pressed',String(b.dataset.site===site))});const s=sites[site];put('elevLabel',s.feet.toLocaleString('en-US')+' FT · '+s.name.toUpperCase());put('forecastElevation',s.name)}
 function weatherURL(s){const p=new URLSearchParams({latitude:s.lat,longitude:s.lon,elevation:s.elevation,current:'temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_gusts_10m,wind_direction_10m,relative_humidity_2m',hourly:'temperature_2m,snowfall,snow_depth,visibility,freezing_level_height,wind_gusts_10m,weather_code,precipitation_probability,apparent_temperature',daily:'temperature_2m_max,temperature_2m_min,snowfall_sum,wind_gusts_10m_max,weather_code,sunrise,sunset',temperature_unit:'fahrenheit',wind_speed_unit:'mph',precipitation_unit:'inch',timezone:'America/Denver',past_days:'30',forecast_days:'7'});return 'https://api.open-meteo.com/v1/forecast?'+p}
 function renderWeather(){updateSite();const entry=weather[site],d=entry?.data;if(!d?.current||!d?.hourly||!d?.daily){
@@ -321,10 +358,49 @@ let best=null;for(let k=idx+1;k<Math.min(idx+48,h.time.length-1);k++){const hr=N
 $('days').replaceChildren();$('chart').replaceChildren();const max=Math.max(0.2,...week.filter(finite));for(let i=0;i<week.length;i++){let k=di+i,name=dayName(dy.time[k],i),n=week[i];const row=document.createElement('div');row.className='dayrow';row.innerHTML='<strong>'+name+'</strong><span aria-label="'+wmo(dy.weather_code[k])[1]+'">'+wmo(dy.weather_code[k])[0]+'</span><span>'+fmt(dy.temperature_2m_max[k])+'° / '+fmt(dy.temperature_2m_min[k])+'°</span><span class="snow">'+fmt(n,1)+'″</span><span class="gust">'+fmt(dy.wind_gusts_10m_max[k])+'</span>';$('days').append(row);const bar=document.createElement('div');bar.className='barcol';bar.innerHTML='<span class="chartval">'+fmt(n,1)+'″</span><div class="fill" style="height:'+(finite(n)?Math.max(2,n/max*79):2)+'px"></div><span class="chartday">'+name+'</span>';$('chart').append(bar)}
 }
 async function refreshWeather(){const seq=++requestId;controller?.abort();controller=new AbortController();const s=site,ac=controller;const timeout=setTimeout(()=>ac.abort(),16000);failure=false;$('refresh').classList.add('busy');$('refresh').setAttribute('aria-busy','true');status('Updating weather…');renderWeather();try{const r=await fetch(weatherURL(sites[s]),{signal:ac.signal,cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const data=await r.json();if(!data.current||!data.hourly||!data.daily)throw Error('Incomplete weather data');if(seq!==requestId)return;weather[s]={data,fetched:new Date().toISOString()};storage.set('pc-weather-v1',weather);renderWeather();renderComparison();if(currentPanel==='snow')drawAllCharts()}catch(e){if(seq!==requestId)return;failure=true;renderWeather();if(!weather[s])status('Weather unavailable · tap ↻ to retry','warn');}finally{clearTimeout(timeout);if(seq===requestId){$('refresh').classList.remove('busy');$('refresh').removeAttribute('aria-busy')}}}
-function renderOps(){const stale=age(ops.at)>60||age(ops.at)< -10;let label=(stale?'Stale snapshot — not live':'Recent snapshot — not live')+' · '+ops.source+' · '+localTime(ops.at);if(ops.recordCounts){label+=' · Counts from detailed records.';const b=ops.bannerLifts;if(b&&(b[0]!==ops.lifts||b[1]!==ops.liftsTotal))label+=' Official lift headline differs ('+b[0]+'/'+b[1]+'); individual lift states shown here take precedence.';const t=ops.bannerTrails;if(t&&(t[0]!==ops.runs||t[1]!==ops.runsTotal))label+=' Official trail headline differs ('+t[0]+'/'+t[1]+').';}put('homeOpsNote',label);put('terrainOpsNote',label);put('opsTag',stale?'STALE SNAPSHOT':'REPORT SNAPSHOT');for(const prefix of ['home','terrain']){for(const [name,v,t] of [['Runs',ops.runs,ops.runsTotal],['Lifts',ops.lifts,ops.liftsTotal]]){let ok=finite(v)&&finite(t)&&t>0&&v>=0&&v<=t;$(prefix+name).innerHTML=ok?v+'<span> / '+t+'</span>':'—';$(prefix+name+'Bar').style.width=ok?100*v/t+'%':'0';put(prefix+name+'Pct',ok?Math.round(v/t*100)+(ops.recordCounts?'% of listed records open':'% open in report'):'Not reported')}}value('reportedBase',ops.base,'in');value('reportedSnow',ops.snow,'in',1);value('reportedSeason',ops.season,'in');value('reported7',ops.seven,'in',1);for(const [id,k] of [['inRuns','runs'],['inRunsTotal','runsTotal'],['inLifts','lifts'],['inLiftsTotal','liftsTotal'],['inBase','base'],['inSnow','snow'],['inSeason','season'],['in7','seven']])$(id).value=finite(ops[k])?ops[k]:''}
+function operationCount(kind){
+ const open=ops[kind],total=ops[kind+'Total'];
+ const headline=ops.recordCounts?validCountPair(kind==='runs'?ops.bannerTrails:ops.bannerLifts):null;
+ if(headline)return {open:headline[0],total:headline[1],source:'Resort headline',headline:true};
+ const source=ops.recordCounts?'Individual records':ops.source==='Manually entered report'?'Manual report':'Saved report';
+ return {open,total,source,headline:false};
+}
+function renderOperationDetails(prefix){
+ const el=$(prefix+'OpsDetail');el.replaceChildren();
+ const lifts=liftSnapshot.lifts||[],states=[['Open','Open'],['Closed','Closed'],['Scheduled','Scheduled'],['OnHold','On hold'],['Unknown','Unknown']];
+ const counts=Object.fromEntries(states.map(([k])=>[k,0]));
+ for(const lift of lifts){const status=lift[1];counts[Object.hasOwn(counts,status)?status:'Unknown']++;}
+ const title=document.createElement('p');title.className='detail-title';title.textContent='Individual lift records · '+counts.Open+' / '+lifts.length+' open';el.append(title);
+ const chips=document.createElement('div');chips.className='detail-chips';
+ for(const [k,label] of states){if(k==='Unknown'&&!counts[k])continue;const chip=document.createElement('span');chip.className='state '+k.toLowerCase();chip.textContent=counts[k]+' '+label;chips.append(chip);}
+ el.append(chips);
+ const detailStamp=document.createElement('p');detailStamp.className='note';detailStamp.textContent='Lift list: '+localTime(liftSnapshot.at)+' · '+reportCaption(liftSnapshot.at,60);el.append(detailStamp);
+ const liftBanner=operationCount('lifts'),trailBanner=operationCount('runs'),differences=[];
+ if(liftBanner.headline&&(liftBanner.open!==ops.lifts||liftBanner.total!==ops.liftsTotal))differences.push('lift headline');
+ if(trailBanner.headline&&(trailBanner.open!==ops.runs||trailBanner.total!==ops.runsTotal))differences.push('trail headline ('+ops.runs+' / '+ops.runsTotal+' open in individual records)');
+ if(differences.length){const note=document.createElement('p');note.className='discrepancy';note.textContent='Resort '+differences.join(' and ')+' differs from individual records.';el.append(note);}
+ if(!ops.recordCounts&&ops.source==='Manually entered report'){const note=document.createElement('p');note.className='note';note.textContent='Manual counts do not update individual lift or trail states.';el.append(note);}
+}
+function renderOps(){
+ const stale=age(ops.at)>60||age(ops.at)< -10,source=ops.recordCounts?'Park City Mountain report':ops.source;
+ const label=(stale?'Stale snapshot':'Recent snapshot')+' · '+source+' · '+localTime(ops.at)+' · Not live';
+ put('homeOpsNote',label);put('terrainOpsNote',label);put('opsTag',stale?'STALE SNAPSHOT':'REPORT SNAPSHOT');renderHeaderStatus();
+ for(const prefix of ['home','terrain']){
+   for(const [name,kind] of [['Runs','runs'],['Lifts','lifts']]){
+     const {open:v,total:t,source:countSource}=operationCount(kind),ok=finite(v)&&finite(t)&&t>0&&v>=0&&v<=t;
+     $(prefix+name).innerHTML=ok?v+'<span> / '+t+'</span>':'—';
+     $(prefix+name+'Bar').style.width=ok?100*v/t+'%':'0';
+     put(prefix+name+'Pct',ok?Math.round(v/t*100)+'% · '+countSource:'Not reported');
+   }
+   renderOperationDetails(prefix);
+ }
+ value('reportedBase',ops.base,'in');value('reportedSnow',ops.snow,'in',1);value('reportedSeason',ops.season,'in');value('reported7',ops.seven,'in',1);
+ const displayRuns=operationCount('runs'),displayLifts=operationCount('lifts');
+ for(const [id,v] of [['inRuns',displayRuns.open],['inRunsTotal',displayRuns.total],['inLifts',displayLifts.open],['inLiftsTotal',displayLifts.total],['inBase',ops.base],['inSnow',ops.snow],['inSeason',ops.season],['in7',ops.seven]])$(id).value=finite(v)?v:'';
+}
 function loadReport(){ $('reportFrame').src=REPORT+(REPORT.includes('?')?'&':'?')+'_refresh='+Date.now() }
-function navigate(p){if(!['overview','snow','terrain','map','cameras'].includes(p))return;if(currentPanel==='cameras'&&p!=='cameras')$('camFrame').src='about:blank';currentPanel=p;document.querySelectorAll('.panel').forEach(el=>el.hidden=el.id!==p);document.querySelectorAll('nav [data-go]').forEach(b=>{b.classList.toggle('active',b.dataset.go===p);if(b.dataset.go===p)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});$('main').scrollTop=0;if(p==='terrain'&&$('reportFrame').getAttribute('src')==='about:blank')loadReport();if(p==='map'&&$('mapFrame').getAttribute('src')==='about:blank')loadMap();if(p==='cameras')loadCam();if(p==='snow'){requestAnimationFrame(drawAllCharts);}}
-document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.go)));
+function navigate(p,expandUpdate=false){if(!['overview','snow','terrain','map','cameras'].includes(p))return;if(currentPanel==='cameras'&&p!=='cameras')$('camFrame').src='about:blank';currentPanel=p;if(p==='terrain')$('shortcutModule').open=expandUpdate;renderHeaderStatus();document.querySelectorAll('.panel').forEach(el=>el.hidden=el.id!==p);document.querySelectorAll('nav [data-go]').forEach(b=>{b.classList.toggle('active',b.dataset.go===p);if(b.dataset.go===p)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});$('main').scrollTop=0;if(p==='terrain'&&$('reportFrame').getAttribute('src')==='about:blank')loadReport();if(p==='map'&&$('mapFrame').getAttribute('src')==='about:blank')loadMap();if(p==='cameras')loadCam();if(p==='snow'){requestAnimationFrame(drawAllCharts);}}
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.go,b.id==='overviewUpdate')));
 document.querySelectorAll('[data-site]').forEach(b=>b.addEventListener('click',()=>{if(site===b.dataset.site)return;site=b.dataset.site;storage.set('pc-elevation',site);refreshWeather()}));
 $('refresh').addEventListener('click',()=>{refreshWeather();refreshComparison();refreshStation();refreshAlerts();refreshArchive();if(currentPanel==='terrain')loadReport()});
 $('reloadReport').addEventListener('click',loadReport);
@@ -451,7 +527,7 @@ function applyShortcutReport(payload,method){
    const d=validateTerrain(payload.terrain,now);
    trailSnapshot={at:d.at,trails:d.open,importedAt:now,method};
    liftSnapshot={at:d.at,lifts:d.lifts,importedAt:now,method};
-   ops={...ops,...d.ops};updated.push('terrain & lifts ('+d.open.length+' open trails, '+d.lifts.length+' lift records)');
+   ops={...ops,...d.ops};updated.push('terrain & lifts ('+d.open.length+' open trail records, '+d.lifts.length+' individual lift records)');
  }catch(e){notes.push('Terrain: '+e.message)}}
  if(payload.snow){try{
    const d=validateSnow(payload.snow,now);ops={...ops,...d.values};snowMeta=d.meta;updated.push('snow report');
@@ -495,7 +571,7 @@ function reportFromHTML(html){
  const doc=new DOMParser().parseFromString(html,'text/html');
  function records(key){const arr=[],re=new RegExp('FR\\.'+key+'\\s*=\\s*(\\{[^\\r\\n]*\\})\\s*;','g');
  for(const s of doc.querySelectorAll('script'))for(const m of (s.textContent||'').matchAll(re)){try{arr.push(JSON.parse(m[1]))}catch{}}return arr}
- function counts(key){const e=doc.querySelector('[data-terrain-status-id="'+key+'"] [data-open][data-total]');return e?validCountPair([Number(e.getAttribute('data-open')),Number(e.getAttribute('data-total'))]):null}
+ function counts(key){const e=doc.querySelector('[data-terrain-status-id="'+key+'"] [data-open][data-total], [data-terrain-status-id="'+key+'"][data-open][data-total]');return e?validCountPair([Number(e.getAttribute('data-open')),Number(e.getAttribute('data-total'))]):null}
  const payload={schema:'pc-resort-shortcut-v1',source:'https://www.parkcitymountain.com',capturedAt:new Date().toISOString(),terrain:null,snow:null,warnings:[]};
  const f=records('TerrainStatusFeed').find(j=>j.ResortId===14&&j.IsSuccessful===true&&Array.isArray(j.GroomingAreas)&&Array.isArray(j.Lifts)&&typeof j.Lifts[0]?.Status==='string');
  if(f){
